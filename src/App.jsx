@@ -27,26 +27,27 @@ function App() {
     setUserAddingNewProject((state) => !state);
   }
 
-  useEffect(()=>console.log(allProjects),[allProjects])
-return "hello"
-  // return (
-  //   <section className="flex ">
-  //     <Sidebar
-  //       handleUserAddingNewProject={handleUserAddingNewProject}
-  //       allProjects={allProjects}
-  //       handleProjectClicked={handleProjectClicked}
-  //     />
-  //     <Main
-  //       handleUserAddingNewProject={handleUserAddingNewProject}
-  //       userAddingNewProject={userAddingNewProject}
-  //       allProjects={allProjects}
-  //       setAllProjects={setAllProjects}
-  //       userClickedProject={userClickedProject}
-  //       project={project}
-  //       setProject={setProject}
-  //     />
-  //   </section>
-  // );
+  useEffect(() => console.log(allProjects), [allProjects]);
+  return (
+    <section className="flex ">
+      <Sidebar
+        handleUserAddingNewProject={handleUserAddingNewProject}
+        allProjects={allProjects}
+        handleProjectClicked={handleProjectClicked}
+      />
+      <Main
+        handleUserAddingNewProject={handleUserAddingNewProject}
+        userAddingNewProject={userAddingNewProject}
+        allProjects={allProjects}
+        setAllProjects={setAllProjects}
+        userClickedProject={userClickedProject}
+        project={project}
+        setProject={setProject}
+        setUserClickedProject={setUserClickedProject}
+        setUserAddingNewProject={setUserAddingNewProject}
+      />
+    </section>
+  );
 }
 
 export default App;

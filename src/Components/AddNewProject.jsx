@@ -8,6 +8,9 @@ function AddNewProject({
   handleCancel,
   project,
   setProject,
+        setUserClickedProject,
+        setUserAddingNewProject
+
 }) {
   const [validationFailed, setValidationFailed] = useState(false);
 
@@ -21,14 +24,20 @@ function AddNewProject({
   }
 
   function handleSavingProject() {
-    if (!project.title.langth > 0 && !project.description.langth > 0 && !date) {
-      setValidationFailed(false);
+    if (
+      project.title.trim().length === 0 ||
+      project.description.trim().length === 0 
+    
+    ) {
+      setValidationFailed(true);
+      return;
     }
 
     const newProject = {
       ...project,
       id: crypto.randomUUID(),
     };
+
     setAllProjects((previousProjects) => {
       return [...previousProjects, newProject];
     });
@@ -42,11 +51,17 @@ function AddNewProject({
         tasks: [],
       };
     });
+
+    setValidationFailed(false);
+        setUserClickedProject(newProject.id);
+        setUserAddingNewProject(false);
   }
 
   return (
     <div className="flex-1 relative p-10">
-      {validationFailed && <p className="text-xl text-red-800" >All fields are required</p>}
+      {validationFailed && (
+        <p className="text-xl text-red-800">All fields are required</p>
+      )}
       <div className="flex justify-end gap-4 mt-32">
         <button
           className={`${button}  text-black px-8 hover:bg-gray-100 hover:border border-gray-100`}

@@ -13,11 +13,13 @@ function Main({
   userAddingNewProject,
   setAllProjects,
   userClickedProject,
-  project , setProject,
-  allProjects
+  project,
+  setProject,
+  allProjects,
+  setUserClickedProject,
+  setUserAddingNewProject
 }) {
-  const [task, setTask] = useState("");
-  const [tasks, setTasks] = useState([]);
+  const projectToShow = allProjects.find((item) => item.id === userClickedProject);
 
   return (
     <div className=" flex-1 flex-col relative mb-8">
@@ -27,18 +29,19 @@ function Main({
           handleCancel={handleUserAddingNewProject}
           project={project}
           setProject={setProject}
+        setUserClickedProject={setUserClickedProject}
+        setUserAddingNewProject={setUserAddingNewProject}
+
         />
       ) : userClickedProject ? (
         <Project
           userClickedProject={userClickedProject}
-          task={task}
-          setTask={setTask}
-          tasks={tasks}
-          setTasks={setTasks}
-          project={project}
+          setUserClickedProject={setUserClickedProject}
+          project={projectToShow}
           setProject={setProject}
           allProjects={allProjects}
           setAllProjects={setAllProjects}
+               setUserAddingNewProject={setUserAddingNewProject}
         />
       ) : (
         <div>

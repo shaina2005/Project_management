@@ -2,14 +2,14 @@ import React, { useState } from "react";
 
 function Project({
   userClickedProject,
-  task,
-  setTask,
-  tasks,
-  setTasks,
   allProjects,
   setAllProjects,
+  project,
+  setUserAddingNewProject,
+  setUserClickedProject,
 }) {
-  const project = allProjects.find((item) => item.id === userClickedProject);
+  const [task, setTask] = useState("");
+  // const project = allProjects.find((item) => item.id === userClickedProject);
 
   console.log(project);
 
@@ -36,6 +36,8 @@ function Project({
     setAllProjects((previousProjects) =>
       previousProjects.filter((project) => project.id !== projectId),
     );
+
+    setUserClickedProject(false);
   }
 
   function handleClear(taskToDelete) {
@@ -51,7 +53,7 @@ function Project({
     );
   }
 
-  if (!project || !userClickedProject ) return <p>No project found</p>;
+  // if (!project || !userClickedProject) return <p>No project found</p>;
   return (
     <div className="p-8  h-full">
       <span className="flex justify-between">
